@@ -31,7 +31,7 @@ En este apartado se encuentran los tres problemas seleccionados y resueltos para
 
 
 # Proyecto-programación-de-estructuras-de-datos-ago-dic-2026
-## Avance 2 de proyecto
+## Avance 3 de proyecto
 
 # Gestor de Equipos - Genshin Impact
 
@@ -323,7 +323,7 @@ Como el programa funciona mediante un menú interactivo, el usuario puede realiz
 
 Considerando que las longitudes de los campos están acotadas, las principales operaciones tienen las siguientes complejidades:
 
-| Operación / Flujo | Mejor caso | Caso promedio | Peor caso |
+| Operación | Mejor caso | Caso promedio | Peor caso |
 |---|---|---|---|
 | Carga de equipos (`cargarEquipos`) | $O(N)$ | $O(N)$ | $O(N)$ |
 | Carga de personajes (`cargarPersonajesInfo`) | $O(P)$ | $O(P)$ | $O(P^2)$ |
