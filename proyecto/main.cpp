@@ -1,14 +1,21 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <list>
 #include <vector>
+#include <unordered_map>
 #include <algorithm>
 #include <iomanip>
 #include <cctype>
 #include <stdexcept>
+#include "Equipo.h"
 
 using namespace std;
 
+// - Mejor caso: O(n) recorre extremos para localizar espacios.
+// - Caso promedio: O(n) busca primer y ultimo caracter no blanco.
+// - Peor caso: O(n) cadena sin espacios o solo espacios.
+// Complejidad espacial: O(n) al crear la subcadena limpia.
 string limpiarEspacios(const string& str) {
     size_t inicio = str.find_first_not_of(" \t\r\n");
     if (inicio == string::npos) return "";
@@ -16,6 +23,10 @@ string limpiarEspacios(const string& str) {
     return str.substr(inicio, fin - inicio + 1);
 }
 
+// - Mejor caso: O(L) transforma cada caracter de la cadena.
+// - Caso promedio: O(L) recorre los L caracteres.
+// - Peor caso: O(L) recorre los L caracteres.
+// Complejidad espacial: O(L) por la copia transformada.
 string aMinusculas(const string& str) {
     string resultado = str;
     for (size_t i = 0; i < resultado.length(); i++) {
@@ -24,6 +35,10 @@ string aMinusculas(const string& str) {
     return resultado;
 }
 
+// - Mejor caso: O(L) primero limpia espacios en O(L) y luego verifica digitos.
+// - Caso promedio: O(L) limpia espacios y recorre los caracteres restantes.
+// - Peor caso: O(L) todos los caracteres son digitos validos.
+// Complejidad espacial: O(L) por la cadena temporal limpia.
 bool esEnteroValido(const string& str) {
     string limpio = limpiarEspacios(str);
     if (limpio.empty()) return false;
@@ -33,11 +48,18 @@ bool esEnteroValido(const string& str) {
     return true;
 }
 
+// - Mejor caso: O(1) la coma esta en la primera posicion (o cadena vacia).
+// - Caso promedio: O(L) busca hasta encontrar la coma o llegar al final.
+// - Peor caso: O(L) no hay coma y recorre toda la cadena.
+// Complejidad espacial: O(1).
 bool contieneComa(const string& str) {
     return str.find(',') != string::npos;
 }
 
-
+// - Mejor caso: O(M log M) divide el vector en mitades y fusiona.
+// - Caso promedio: O(M log M) recursion balanceada y mezcla lineal en cada nivel.
+// - Peor caso: O(M log M) garantizado por la division equitativa del arreglo.
+// Complejidad espacial: O(M) por los subvectores temporales en merge y la copia inicial.
 template <class T>
 class Sorts {
 private:
@@ -93,24 +115,11 @@ vector<T> Sorts<T>::ordenaMerge(const vector<T>& source) {
     return arr;
 }
 
-
-struct Equipo {
-    string nombreEquipo;
-    string reaccion;
-    long long danoTotal;
-    string miembros[4];
-
-    bool operator>=(const Equipo& otro) const {
-        return danoTotal >= otro.danoTotal;
-    }
-};
-
-struct PersonajeInfo {
-    string nombre;
-    int estrellas;
-};
-
-bool cargarEquipos(const string& nombreArchivo, vector<Equipo>& lista) {
+// - Mejor caso: O(N) lee cada linea y valida campos en tiempo constante.
+// - Caso promedio: O(N) parsea N registros e inserta nodos en O(1).
+// - Peor caso: O(N) recorre todas las lineas incluso con filas invalidas o excepciones.
+// Complejidad espacial: O(N) por los nodos de std::list.
+bool cargarEquipos(const string& nombreArchivo, list<Equipo>& lista) {
     ifstream archivo(nombreArchivo);
     if (!archivo.is_open()) return false;
 
@@ -127,7 +136,7 @@ bool cargarEquipos(const string& nombreArchivo, vector<Equipo>& lista) {
             !getline(ss, p1, ',') ||
             !getline(ss, p2, ',') ||
             !getline(ss, p3, ',') ||
-            !getline(ss, p4)) {
+            !getline(ss, p4, ',')) {
             continue;
         }
 
@@ -163,7 +172,11 @@ bool cargarEquipos(const string& nombreArchivo, vector<Equipo>& lista) {
     return true;
 }
 
-bool cargarPersonajesInfo(const string& nombreArchivo, vector<PersonajeInfo>& lista) {
+// - Mejor caso: O(P) inserciones hash sin colisiones.
+// - Caso promedio: O(P) O(1) promedio por insercion.
+// - Peor caso: O(P^2) multiples colisiones en la misma cubeta hash.
+// Complejidad espacial: O(P) para las entradas del mapa.
+bool cargarPersonajesInfo(const string& nombreArchivo, unordered_map<string, int>& mapaPersonajes) {
     ifstream archivo(nombreArchivo);
     if (!archivo.is_open()) return false;
 
@@ -187,8 +200,7 @@ bool cargarPersonajesInfo(const string& nombreArchivo, vector<PersonajeInfo>& li
         try {
             int estrellas = stoi(estrellasStr);
             if (estrellas != 4 && estrellas != 5) continue;
-            PersonajeInfo p = {nombre, estrellas};
-            lista.push_back(p);
+            mapaPersonajes[nombre] = estrellas;
         } catch (const invalid_argument&) {
             continue;
         } catch (const out_of_range&) {
@@ -199,6 +211,10 @@ bool cargarPersonajesInfo(const string& nombreArchivo, vector<PersonajeInfo>& li
     return true;
 }
 
+// - Mejor caso: O(L) escribe los L caracteres al final del archivo.
+// - Caso promedio: O(L) escribe los L caracteres en modo append.
+// - Peor caso: O(L) escribe los L caracteres y verifica el estado del flujo.
+// Complejidad espacial: O(1).
 bool guardarNuevoEquipoArchivo(const string& nombreArchivo, const Equipo& eq) {
     ofstream archivo(nombreArchivo, ios::app);
     if (!archivo.is_open()) return false;
@@ -212,29 +228,20 @@ bool guardarNuevoEquipoArchivo(const string& nombreArchivo, const Equipo& eq) {
     return exito;
 }
 
-bool exportarResultadosArchivo(const string& nombreArchivo, const vector<Equipo>& resultados) {
-    ofstream archivo(nombreArchivo, ios::trunc);
-    if (!archivo.is_open()) return false;
-
-    archivo << "Equipo,Reaccion,DanoTotal,Miembro1,Miembro2,Miembro3,Miembro4\n";
-    for (const auto& eq : resultados) {
-        archivo << eq.nombreEquipo << "," << eq.reaccion << "," << eq.danoTotal << ","
-                << eq.miembros[0] << "," << eq.miembros[1] << ","
-                << eq.miembros[2] << "," << eq.miembros[3] << "\n";
-    }
-
-    bool exito = archivo.good();
-    archivo.close();
-    return exito;
-}
-
-void mostrarPersonajesClasificados(const vector<PersonajeInfo>& personajesInfo) {
+// - Mejor caso: O(P log P) recorrido lineal y ordenamiento alfabetico.
+// - Caso promedio: O(P log P) separa y ordena nombres de 5 y 4 estrellas.
+// - Peor caso: O(P log P).
+// Complejidad espacial: O(P) por los vectores temporales cincoEstrellas y cuatroEstrellas.
+void mostrarPersonajesClasificados(const unordered_map<string, int>& mapaPersonajes) {
     vector<string> cincoEstrellas, cuatroEstrellas;
 
-    for (const auto& p : personajesInfo) {
-        if (p.estrellas == 5) cincoEstrellas.push_back(p.nombre);
-        else if (p.estrellas == 4) cuatroEstrellas.push_back(p.nombre);
+    for (const auto& par : mapaPersonajes) {
+        if (par.second == 5) cincoEstrellas.push_back(par.first);
+        else if (par.second == 4) cuatroEstrellas.push_back(par.first);
     }
+
+    sort(cincoEstrellas.begin(), cincoEstrellas.end());
+    sort(cuatroEstrellas.begin(), cuatroEstrellas.end());
 
     cout << "\n====================================================================" << endl;
     cout << "                 CATÁLOGO DE PERSONAJES DISPONIBLES                 " << endl;
@@ -256,7 +263,12 @@ void mostrarPersonajesClasificados(const vector<PersonajeInfo>& personajesInfo) 
     cout << "--------------------------------------------------------------------\n" << endl;
 }
 
-vector<Equipo> consultarPorPersonajes(const vector<Equipo>& lista, const vector<string>& personajesBuscados) {
+// - Ordena y deduplica K elementos en O(K log K).
+// - Mejor caso: O(N) (o O(N * L) considerando longitud de cadenas) recorre lista y valida coincidencias.
+// - Caso promedio: O(N * K) (o O(N * K * L) con longitud de cadenas).
+// - Peor caso: O(N * K * 4) = O(N) al estar K <= 4 y el tamano del equipo fijo en 4 (o O(N * L) con longitud L).
+// Complejidad espacial: O(M) por el vector de resultados (M <= N).
+vector<Equipo> consultarPorPersonajes(const list<Equipo>& lista, const vector<string>& personajesBuscados) {
     vector<Equipo> resultados;
 
     vector<string> buscadosNormalizados;
@@ -299,6 +311,8 @@ vector<Equipo> consultarPorPersonajes(const vector<Equipo>& lista, const vector<
     return resultados;
 }
 
+// Complejidad temporal: Mejor O(L), Promedio O(L), Peor O(L) por iteracion de entrada.
+// Complejidad espacial: O(L).
 string leerCampoSinComas(const string& etiqueta) {
     string entrada;
     while (true) {
@@ -320,8 +334,8 @@ int main() {
         system("chcp 65001 > nul");
     #endif
 
-    vector<Equipo> catalogoEquipos;
-    vector<PersonajeInfo> catalogoPersonajes;
+    list<Equipo> catalogoEquipos;
+    unordered_map<string, int> catalogoPersonajes;
 
     if (!cargarEquipos("equipos.csv", catalogoEquipos) || !cargarPersonajesInfo("personajes.csv", catalogoPersonajes)) {
         cout << "Error: No se pudieron abrir 'equipos.csv' o 'personajes.csv'." << endl;
@@ -329,7 +343,8 @@ int main() {
     }
 
     int opcion = 0;
-    do {cout << "Según cuantos personajes tengas pensado para el equipo selecciona una opción, asi te dira cuales otros necesitas poner para hacer un buen equipo." << endl;
+    do {
+        cout << "Según cuantos personajes tengas pensado para el equipo selecciona una opción, asi te dira cuales otros necesitas poner para hacer un buen equipo." << endl;
         cout << "\n========================================" << endl;
         cout << "  Gestor de Equipos  -  Genshin Impact  " << endl;
         cout << "========================================" << endl;
@@ -354,7 +369,7 @@ int main() {
             mostrarPersonajesClasificados(catalogoPersonajes);
 
             vector<string> personajesBuscados;
-            cout << ">>> Ingrese " << opcion << "Ingrese sus personajes:\n";
+            cout << ">>> Ingrese " << opcion << " personaje(s):\n";
             for (int i = 0; i < opcion; i++) {
                 while (true) {
                     string p;
@@ -388,7 +403,7 @@ int main() {
 
             cout << "\n--- Resultados ---" << endl;
             if (resultados.empty()) {
-                cout << "No hay equipos registrados con esa combinación exacta.\n";
+                cout << "No hay equipos registrados que incluyan esa combinación de personajes.\n";
             } else {
                 Sorts<Equipo> motorOrdenamiento;
                 resultados = motorOrdenamiento.ordenaMerge(resultados);

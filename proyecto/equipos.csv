@@ -1,5 +1,4 @@
 //Arlecchino
-
 Reverse Vaporize,Vaporizado,102205,Arlecchino,Yelan,Bennett,Xilonen
 Reverse Vaporize,Vaporizado,98034,Arlecchino,Yelan,Bennett,Kazuha
 Reverse Vaporize,Vaporizado,92202,Arlecchino,Yelan,Bennett,Sucrose
@@ -16,28 +15,27 @@ Forward Melt,Vaporizado,96648,Arlecchino,Citlali,Bennett,Xilonen
 Forward Melt,Vaporizado,90124,Arlecchino,Citlali,Bennett,Kazuha
 Forward Melt,Vaporizado,93472,Arlecchino,Citlali,Bennett,Sucrose
 Forward Melt,Vaporizado,99640,Arlecchino,Citlali,Nicole,Sucrose
-Forward Melt,Vaporizado,105091,Arlecchino,Citlali,Bennett,Escoffier 
+Forward Melt,Vaporizado,105091,Arlecchino,Citlali,Bennett,Escoffier
 Forward Melt,Vaporizado,92736,Arlecchino,Citlali,Bennett,Layla
 Forward Melt,Vaporizado,90971,Arlecchino,Kaeya,Bennett,Xilonen
 Forward Melt,Vaporizado,83983,Arlecchino,Escoffier,Bennett,Venti
 Overloaded,Sobrecarga,113211,Arlecchino,Chevreuse,Fischl,Nicole
-Overloaded,Sobrecarga,90938,Arlecchino,Chevreuse,Fischl,Ineffa 
+Overloaded,Sobrecarga,90938,Arlecchino,Chevreuse,Fischl,Ineffa
 Overloaded,Sobrecarga,100787,Arlecchino,Chevreuse,Fischl,Bennett
 Overloaded,Sobrecarga,110949,Arlecchino,Chevreuse,Fischl,Durin
 Overloaded,Sobrecarga,65198,Arlecchino,Chevreuse,Yae Miko,Thoma
 Mono Pyro,Pyro,84371,Arlecchino,Bennett,Xilonen,Kazuha
-Mono Pyro,Pyro,74947,Arlecchino,Bennett,Chiori,Zhongli 
+Mono Pyro,Pyro,74947,Arlecchino,Bennett,Chiori,Zhongli
 Mono Pyro,Pyro,85928,Arlecchino,Durin,Albedo,Nicole
 Mono Pyro,Pyro,101273,Arlecchino,Durin,Nicole,Prune
 Melting,Vaporizado,120000,Arlecchino,Charlotte,Xilonen,Bennett
 Overloaded,Sobrecarga,100842,Arlecchino,Mavuika,Ororon,Chevreuse
 
 //Wanderer
-
-Hypercarry,Anemo,59946,Wanderer,Faruzan,Yelan,Bennett 
-Hypercarry,Anemo,60203,Wanderer,Faruzan,Xingqiu,Bennett 
+Hypercarry,Anemo,59946,Wanderer,Faruzan,Yelan,Bennett
+Hypercarry,Anemo,60203,Wanderer,Faruzan,Xingqiu,Bennett
 Hypercarry,Anemo,54533,Wanderer,Faruzan,Yun Jin,Bennett
-Hypercarry,Anemo,54985,Wanderer,Faruzan,Zhongli,Bennett  
+Hypercarry,Anemo,54985,Wanderer,Faruzan,Zhongli,Bennett
 Sunfire,Anemo,61067,Wanderer,Faruzan,Jean,Bennett
 Triple Anemo,Anemo,51371,Wanderer,Faruzan,Kazuha,Bennett
 Double Hydro,Hydro,56156,Wanderer,Faruzan,Yelan,Xingqiu
@@ -52,9 +50,44 @@ Hypercarry,Anemo,53735,Wanderer,Faruzan,Bennett,Venti
 Hypercarry,Anemo,48000,Wanderer,Faruzan,Bennett,Kazuha
 Hypercarry,Hydro,95738,Wanderer,Faruzan,Durin,Nicole
 
+//Mavuika
+Melt Carry,Derretido,132500,Mavuika,Citlali,Xilonen,Bennett
+Vaporize Carry,Vaporizado,118400,Mavuika,Furina,Xilonen,Bennett
+Overloaded Carry,Sobrecarga,104200,Mavuika,Ororon,Chevreuse,Bennett
+Double Cryo Melt,Derretido,124800,Mavuika,Citlali,Rosaria,Bennett
 
+//Neuvillette
+Hypercarry Premium,Hydro,108500,Neuvillette,Furina,Kazuha,Xilonen
+Hypercarry Shield,Hydro,94200,Neuvillette,Furina,Kazuha,Zhongli
+Electro-Charged,Electrocargado,91800,Neuvillette,Furina,Ororon,Xilonen
+Hyperbloom Neuvillette,Sobreflorecimiento,96400,Neuvillette,Furina,Nahida,Kuki Shinobu
+Freeze Neuvillette,Congelado,88500,Neuvillette,Furina,Escoffier,Citlali
+
+//Raiden Shogun
+Rational,Vaporizado,76800,Raiden Shogun,Xiangling,Xingqiu,Bennett
+Raiden Hypercarry,Electro,84500,Raiden Shogun,Kujou Sara,Kazuha,Bennett
+Raiden Chevreuse,Sobrecarga,89200,Raiden Shogun,Chevreuse,Xiangling,Bennett
+Raiden Furina Taser,Electrocargado,82100,Raiden Shogun,Furina,Yelan,Jean
+
+//Dendro - Nahida / Alhaitham / Kinich
+Quickbloom Alhaitham,Sobreflorecimiento,93600,Alhaitham,Nahida,Furina,Kuki Shinobu
+Spread Alhaitham,Propagacion,81400,Alhaitham,Nahida,Yae Miko,Zhongli
+Hyperbloom Classic,Sobreflorecimiento,79500,Nahida,Xingqiu,Yelan,Kuki Shinobu
+Burning Kinich,Quemadura,95400,Kinich,Emilie,Mavuika,Bennett
+Burgeon Kinich,Crepitar,88900,Kinich,Furina,Xiangling,Bennett
+
+//Hu Tao / Navia / Clorinde / Wriothesley
+Double Hydro Plunge,Vaporizado,99800,Hu Tao,Furina,Yelan,Xianyun
+Double Hydro Classic,Vaporizado,85600,Hu Tao,Yelan,Xingqiu,Zhongli
+Double Pyro Geo,Cristalizacion,89700,Navia,Xilonen,Xiangling,Bennett
+Furina Navia,Cristalizacion,92400,Navia,Furina,Xilonen,Bennett
+Aggravate Clorinde,Intensificacion,86300,Clorinde,Nahida,Fischl,Kazuha
+Overload Clorinde,Sobrecarga,91500,Clorinde,Chevreuse,Fischl,Mavuika
+Reverse Melt Wrio,Derretido,84900,Wriothesley,Xiangling,Bennett,Xilonen
+Freeze Escoffier,Congelado,96200,Wriothesley,Furina,Escoffier,Shenhe
 
 
 
 
 prueba,prueba,676767,Wanderer,Nicole,Columbina,Ineffa
+Prueba,Prueba,1234567,Wanderer,Lohen,Mitya,Neuvillette
